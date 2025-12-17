@@ -199,13 +199,14 @@ def extract_movie_info(filename: str) -> tuple[str, str | None]:
     return cleaned, year
 
 
-def build_output_name(movie_title: str, year: str | None, resolution: str, hdr_tag: str) -> str:
+def build_output_name(movie_title: str, year: str | None, resolution: str, hdr_tag: str, codec_tag: str) -> str:
     parts = [movie_title]
     if year:
         parts.append(year)
     if resolution:
         parts.append(resolution)
     parts.append(hdr_tag)
+    parts.append(codec_tag)
     parts.append("qs02")
     return ".".join(parts)
 
@@ -558,7 +559,7 @@ def main() -> None:
     resolution = get_resolution_p(v)
 
     # Build clean output name
-    output_stem = build_output_name(movie_title, year, resolution, tag)
+    output_stem = build_output_name(movie_title, year, resolution, tag, "AV1")
     base_outp = OUT_DIR / f"{output_stem}.mkv"
 
     # Find available filename if not overwriting
